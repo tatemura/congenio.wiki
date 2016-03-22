@@ -1,8 +1,13 @@
 # Language Features
 
- * [inheritance](ExtendsAttribute) (@extends attribute): combining and modifying component
+The resolution process of the documents is visualized in
+the following figure.
+
+![resolution process](images/resolution-process.png)
+
+ 1. [inheritance](ExtendsAttribute) (@extends attribute): combining and modifying component
  documents.
- * [document unfolding](ForeachElement) (foreach element): generating multiple configuration
+ 2. [document unfolding](ForeachElement) (foreach element): generating multiple configuration
  documents (each of which is used for one experiment setting).
- * [reference](RefAttribute) resolution (@ref attribute)
- * [value expression](ExpAttribute) (@exp attribute)
+ 3. [reference](RefAttribute) resolution (@ref attribute)
+ 4. [value expression](ExpAttribute) (@exp attribute)
