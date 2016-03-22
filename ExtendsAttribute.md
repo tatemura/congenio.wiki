@@ -5,11 +5,11 @@ values among documents. The prototype-based inheritance (or prototypical
 inheritance) is a style of object-oriented programming/modeling that lets
 an object reuses properties of another object (served as a "prototype") without introducing the concept
 of classes and instances. For example, JavaScript employs prototypical inheritance.
-In the case of Congenio, a document is an "object"
+In the case of Congenio, a document is an "object" that is inherited and reused.
 
-Another document can refer to this document with an "extend" attribute to generate
-a modified version of the original document. 
-In the following example, a document doc-x extends another document doc-a
+A document (which represents nested properties) can refer to another document with
+an "extend" attribute to generate a modified version of the original document. 
+In the following example, a document doc-x extends another document doc-a:
 
     doc-a.xml: <a><a>1</a><b>2</b></a>
     doc-x.xml: <x extends="doc-a"><a>3</a><c>4</c></x>
@@ -62,13 +62,27 @@ For detailed behaviors including some corner cases, see the
 [test cases](https://github.com/tatemura/congenio/tree/master/src/test/resources/extendxml)
 in the source code repository.
 
-## Deep Inheritance
+## More Features
+The inheritance mechanism has more features, which will be described
+in more details in dedicated pages.
 
-## Inheritance Path
+### Deep Inheritance
+
+### Inheritance Path
 
 * (default) a relative file path
 * (lib) a library path
 * (sys) a path to a system (virtual) document
+
+### Multiple inheritance (Mixin)
+
+Congenio also supports a special type of multiple inheritance which
+works as a [mixin](https://en.wikipedia.org/wiki/Mixin) used in other (usually class-based)
+object-oriented programming language.
+
+The feature is useful to create a "plug-in" configuration document that
+injects optional features into an experiment configuration (e.g., additional
+monitoring instrumentations).
 
 ## Snapshot
 
