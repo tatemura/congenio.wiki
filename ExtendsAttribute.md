@@ -1,0 +1,60 @@
+# Inheritance (@enxtends)
+
+Congenio uses prototype-based inheritance to enable reuse of configuration
+values among documents. The prototype-based inheritance (or prototypical
+inheritance) is a style of object-oriented programming/modeling that lets
+an object reuses properties of another object (served as a "prototype") without introducing the concept
+of classes and instances. For example, JavaScript employs prototypical inheritance.
+In the case of Congenio, a document is an "object"
+
+Another document can refer to this document with an "extend" attribute to generate
+a modified version of the original document. 
+In the following example, a document doc-x extends another document doc-a
+
+    doc-a.xml: <a><a>1</a><b>2</b></a>
+    doc-x.xml: <x extends="doc-a"><a>3</a><c>4</c></x>
+
+The document doc-x is resolved into the following document:
+
+    <x><a>3</a><b>2</b><c>4</c></x>
+
+The document doc-a has properties "a" and "b" and doc-x has "a" and "c".
+The property "a" is overridden with the new value "3" as defined in
+the document doc-x. The property "b" is reused without modification.
+The property "c" is a new one introduced by doc-x and appended at
+the end of the existing properties.
+
+The @extend attribute can be placed not only at the root of a document
+but at any element that represents a nested property set. In the following
+example, doc-x extends two documents doc-a and doc-b
+
+    doc-a.xml: <a><a>1</a><b>2</b></a>
+    doc-b.xml: <b><a>3</a><b>4</b></b>
+    doc-x.xml: <x>
+                 <a extends="doc-a"><c>3</c></a>
+                 <b extends="doc-b"><b>5</b></b>
+               </x>
+
+It is resolved as the following document:
+
+    <x>
+      <a><a>1</a><b>2</b><c>3</c></a>
+      <b><a>3</a><b>5</b></b>
+    </x>
+
+The following document doc-y extends the same two documents
+in a different way:
+
+    doc-y.xml: <y extends="doc-a">
+                 <a>5</a>
+                 <c extends="doc-b"><a>6</a></c>
+               </y>
+
+It is resolved as:
+
+    <y>
+      <a>5</a>
+      <b>2</b>
+      <c><a>6</a><b>4</b></c>
+    </y>
+
