@@ -58,3 +58,25 @@ It is resolved as:
       <c><a>6</a><b>4</b></c>
     </y>
 
+For detailed behaviors including some corner cases, see the
+[test cases](https://github.com/tatemura/congenio/tree/master/src/test/resources/extendxml)
+in the source code repository.
+
+## Deep Inheritance
+
+## Inheritance Path
+
+* (default) a relative file path
+* (lib) a library path
+* (sys) a path to a system (virtual) document
+
+## Snapshot
+
+The resolution of inheritance results in a "snapshot" of a document: all the properties
+in prototype documents (including a virtual one) are copied into the resolved document
+and modification of these documents will not affect the resolved document. The following
+stages of resolution (document unfolding, reference resolution, value expression evaluation)
+are done within this resolved document in a deterministic manner. 
+
+This is why the resolved document is encouraged to be preserved for reproducibility
+of experiments.
