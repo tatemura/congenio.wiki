@@ -99,10 +99,50 @@ Its result would be:
 See [Deep Inheritance](DeepInheritance) for more details.
 
 ### Inheritance Path
+A path expression used as a value of @extends attribute takes
+one of the following forms:
 
 * (default) a relative file path
+* URI (= SCHEME ':' PATH)
+
+Examples of relative file paths are following:
+
+    @extends="subdir/filename"
+    @extends="../dir/name"
+
+Currently, the following schemes are supported:
 * (lib) a library path
 * (sys) a path to a system (virtual) document
+
+#### [Library Paths](LibPath)
+For small examples, using only (relative) file paths is good
+enough to refer to external documents. But it will quickly become
+unmanageable when it becomes larger and the reusing relationship
+among documents becomes more complex.
+
+Congenio provides a way to (dynamically) associate a name with
+a particular directory so that a document can refer to files
+in that directory by specifying the name:
+
+    @extends="lib:name:path"
+
+#### [System Paths](SysPath)
+The result of inheritance resolution is used as a "snapshot" from which
+we can reproduce experiment parameters in a deterministic manner.
+Thus, in a later stage of resolution, a value expression cannot generate
+a dynamic (non deterministic) value, such as: 
+
+* the current system status (environment variables, the current time)
+* (a seed of pseudo) random values
+
+To provide such values in a reproducible manner, Congenio defines them
+as a "system document." A system document is a virtual configuration
+document whose content is fixed when it is inherited.
+
+Examples of system paths are following:
+
+    extends="sys:env:getenv/JAVA_HOME"
+    extends="sys:time:dateTime/MMdd"
 
 ### Multiple inheritance (Mixin)
 
