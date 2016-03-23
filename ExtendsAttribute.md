@@ -67,6 +67,36 @@ The inheritance mechanism has more features, which will be described
 in more details in dedicated pages.
 
 ### Deep Inheritance
+The inheritance path "." is a special notation used
+to override a property that is deeply nested in a prototype
+document. In the following example, document mydb extends another
+document db-a (@extends="db-a" placed at the root) and override a child
+of a nested property set "properties," where @extends="." is placed.
+
+    db-a.xml: <db>
+                 <host>localhost</host>
+                 <properties>
+                   <a>1</a>
+                   <b>2</b>
+                 </properties>
+              </db>
+    mydb.xml: <mydb extends="db-a">
+                 <properties extends=".">
+                   <a>3</a>
+                 </properties>
+              </mydb>
+
+Its result would be:
+
+    <mydb>
+      <host>localhost</host>
+      <properties>
+        <a>3</a>
+        <b>2</b>
+      </properties>
+    </mydb>
+
+See [Deep Inheritance](DeepInheritance) for more details.
 
 ### Inheritance Path
 
