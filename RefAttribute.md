@@ -45,6 +45,33 @@ or it reaches the root):
     </test>
 
 ## Cascading References
+In some cases, the property that is referred to by @ref
+may also have a reference (or its descendants may have references).
+In such a case, these (cascading) references must be resolved first.
+The following example shows what it means:
+
+    <test>
+      <a><c ref="d"/><d>2</d></a>
+      <b ref="a/c"/>
+      <d>1</d>
+    </test>
+    ==>
+    <test>
+      <a><c>2</c><d>2</d></a>
+      <b>2</b>
+      <d>1</d>
+    </test>
+
+In this example b has a reference to c and c has a reference to
+d. To resolve the reference at b, the reference c must be resolved
+first (which points to c's sibling e whose value is 2) before b is
+resolved.
+
+Why not the other way? If the reference
+at b is resolved without resolving the reference at c, the property b will
+now have a reference to "d" (copied from c as resolution). Then it would point
+at b's sibling d whose value is 1. This means that the intention of a reference
+changes when it is copied to somewhere... that is very confusing.
 
 ## Extending References
 When @ref is placed at a non-empty property set,
