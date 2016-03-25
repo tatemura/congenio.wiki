@@ -44,6 +44,11 @@ or it reaches the root):
       <b><c>1</c></b>
     </test>
 
+
+For detailed behaviors including some corner cases, see the
+[test cases](https://github.com/tatemura/congenio/tree/master/src/test/resources/refxml)
+in the source code repository.
+
 ## Cascading References
 In some cases, the property that is referred to by @ref
 may also have a reference (or its descendants may have references).
