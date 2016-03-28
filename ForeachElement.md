@@ -41,4 +41,72 @@ Notice, however, that an experiment should not depend on its order in the unfold
 sequence. The main reason we introduce the order is to assign an index (ID) to each
 document so that we can indicate a specific experiment to reproduce later.
 
+## Values of foreach
+By default, a foreach element takes values as its child elements:
+
+    <param><foreach name="a"><e>1</e><e>2</e></foreach></param>
+
+Alternatively, it can take a text value and a separator (specified
+with @sep attribute):
+
+    <param><foreach name="a" sep=",">1,2</foreach></param>
+
+The latter approach is easy when the values are primitive literals
+(text or number values). On the other hand, the former approach can
+take any complex values.
+
+The following is an example that takes a complex value, where
+multiple parameter values are grouped as one structured value:
+
+    <param>
+      <foreach name="workload">
+         <w><users>100000</users><threads>100</threads></w>
+         <w><users>200000</users><threads>200</threads></w>
+      </foreach>
+      <foreach name="server">
+         <s><threads>32</threads><buffer>100K</buffer></s>
+         <s><threads>64</threads><buffer>200K</buffer></s>
+      </foreach>
+    </param>
+
+The following example generates experiment configurations,
+each of which uses a different database template (for a different
+RDBMS):
+
+    <param>
+      <foreach name="db">
+          <db extends="mysql"/>
+          <db extends="postgres"/>
+      </foreach>
+      <database ref="db">
+        <host>localhost</host>
+        <name>testdb</name>
+      </database>
+    </param>
+
+## Location of foreach
+A foreach element can be placed only at the top level (as a child
+of the root element).
+
+In order to generate configurations with changing values located in
+descendants, use foreach and reference together:
+
+    <param>
+      <foreach name="serverNum" sep=" ">1 2 3</foreach>
+      <foreach name="workloadSize" sep=" ">1M 2M 3M</foreach>
+      <config>
+        <server extends="myserver">
+          <cluster extends="serverpool">
+            <size ref="serverNum/> 
+          </cluster>
+        </server>
+        <client>
+          <workload extends="myworkload">
+            <scale ref="workloadSize"/>
+               ...
+          </workload>
+        </client>
+      </config>
+    </param>
+
 
